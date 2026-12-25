@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>فضای فایل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="خانه">
+      <span class="brand-mark">F</span><span>فضای فایل</span>
+    </a>
+    <div class="top-actions">
+      <span id="repo-label" class="repo-label">در حال شناسایی مخزن…</span>
+      <button id="account-button" class="button button-quiet">ورود / حساب‌ها</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">فضای ذخیره‌سازی عمومی</p>
+        <h1 id="page-title">فایل‌ها و پوشه‌ها</h1>
+        <p class="subheading">فایل‌ها برای همه قابل مشاهده و دانلود هستند؛ برای مدیریت، با حساب GitHub وارد شوید.</p>
+      </div>
+      <div class="storage-symbol" aria-hidden="true">▤</div>
+    </section>
+
+    <section class="toolbar">
+      <div class="breadcrumbs" id="breadcrumbs"><button class="crumb active" data-path="">همه فایل‌ها</button></div>
+      <div class="toolbar-actions">
+        <label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="جست‌وجوی فایل…"></label>
+        <select id="sort-select" aria-label="مرتب‌سازی">
+          <option value="name">نام</option>
+          <option value="type">نوع</option>
+          <option value="size">حجم</option>
+        </select>
+        <button id="new-folder-button" class="button button-secondary" hidden>＋ پوشه جدید</button>
+        <button id="upload-button" class="button button-primary" hidden>↑ آپلود فایل</button>
+        <input id="file-input" type="file" multiple hidden>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status">در حال دریافت فهرست فایل‌ها…</div>
+    <section id="file-area" class="file-area">
+      <div class="loading"><span class="spinner"></span> در حال بارگذاری</div>
+    </section>
+    <p class="footnote">این صفحه مستقیماً از GitHub API استفاده می‌کند. فایل‌های برنامه در فهرست عمومی نمایش داده نمی‌شوند.</p>
+  </main>
+
+  <dialog id="accounts-dialog" class="dialog">
+    <form method="dialog" class="dialog-head">
+      <div><p class="eyebrow">دسترسی مدیریتی</p><h2>حساب‌های GitHub</h2></div>
+      <button class="icon-button" aria-label="بستن">×</button>
+    </form>
+    <div class="dialog-body">
+      <p class="help">برای مشاهده و دانلود نیازی به ورود نیست. حساب فقط برای آپلود، حذف و ساخت پوشه استفاده می‌شود.</p>
+      <div id="account-list" class="account-list"></div>
+      <div class="form-divider"><span>افزودن حساب</span></div>
+      <label class="field"><span>نام کاربری GitHub</span><input id="github-username" autocomplete="username" placeholder="مثلاً octocat"></label>
+      <label class="field"><span>Classic Personal Access Token</span><input id="github-token" type="password" autocomplete="off" placeholder="ghp_…" dir="ltr"></label>
+      <p class="help small">توکن باید دسترسی <code>public_repo</code> (برای مخزن عمومی) یا <code>repo</code> داشته باشد و حساب آن اجازه نوشتن در مخزن را داشته باشد.</p>
+      <div class="dialog-actions"><button id="save-account-button" type="button" class="button button-primary">اعتبارسنجی و ذخیره</button><button id="logout-button" type="button" class="button button-quiet">خروج از حساب فعال</button></div>
+      <p id="account-message" class="inline-message" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog id="folder-dialog" class="dialog compact">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">مدیریت فایل‌ها</p><h2>ساخت پوشه</h2></div><button class="icon-button" aria-label="بستن">×</button></form>
+    <div class="dialog-body">
+      <label class="field"><span>نام پوشه</span><input id="folder-name" maxlength="80" placeholder="مثلاً Documents"></label>
+      <p class="help small">پوشه‌ها فقط در ریشه مخزن ساخته می‌شوند و امکان ساخت پوشه داخل پوشه وجود ندارد.</p>
+      <button id="create-folder-button" class="button button-primary full">ساخت پوشه</button>
+      <p id="folder-message" class="inline-message"></p>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog compact">
+    <form method="dialog" class="dialog-head"><h2 id="confirm-title">تأیید عملیات</h2><button class="icon-button" aria-label="بستن">×</button></form>
+    <div class="dialog-body"><p id="confirm-text" class="help"></p><div class="dialog-actions"><button id="confirm-yes" class="button button-danger" type="button">حذف</button><button class="button button-quiet" value="cancel">انصراف</button></div></div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
