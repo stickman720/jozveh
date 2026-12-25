@@ -31,7 +31,7 @@
     <section class="toolbar">
       <div class="breadcrumbs" id="breadcrumbs"><button class="crumb active" data-path="">همه فایل‌ها</button></div>
       <div class="toolbar-actions">
-        <label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="جست‌وجوی فایل…"></label>
+        <label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="جست‌وجوی نام یا مسیر فایل…"></label>
         <select id="sort-select" aria-label="مرتب‌سازی">
           <option value="name">نام</option>
           <option value="type">نوع</option>
@@ -47,7 +47,7 @@
     <section id="file-area" class="file-area">
       <div class="loading"><span class="spinner"></span> در حال بارگذاری</div>
     </section>
-    <p class="footnote">این صفحه مستقیماً از GitHub API استفاده می‌کند. فایل‌های برنامه در فهرست عمومی نمایش داده نمی‌شوند.</p>
+    <p class="footnote">ساختار فایل‌ها در SQLite مرورگر ذخیره می‌شود و در بازدیدهای بعدی ابتدا از کش نمایش داده شده و سپس با GitHub همگام می‌شود. فایل‌های برنامه در فهرست عمومی نمایش داده نمی‌شوند.</p>
   </main>
 
   <dialog id="accounts-dialog" class="dialog">
@@ -82,6 +82,7 @@
     <div class="dialog-body"><p id="confirm-text" class="help"></p><div class="dialog-actions"><button id="confirm-yes" class="button button-danger" type="button">حذف</button><button class="button button-quiet" value="cancel">انصراف</button></div></div>
   </dialog>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
